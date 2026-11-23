@@ -6,8 +6,10 @@ public class Performance extends abstractEvent {
 
     public Performance(String id, String title, LocalDateTime startTime,
                        int durationMinutes, int expectedAudience,
-                       String venue, String artist){
+                       String venue, String artist)
+    {
 
+        super(id, title, startTime, durationMinutes, expectedAudience, venue);
         this.artist = artist;
     }
 
@@ -16,6 +18,6 @@ public class Performance extends abstractEvent {
 
     @Override
     public String toString() {
-        return startTime.toLocalTime() + " " + title + " (performance with " + artist + ", " + venue + ")";
+        return getStartTime().toLocalTime() + " " + getTitle() + " (performance with " + artist + ", " + getVenue() + ")";
     }
 }
