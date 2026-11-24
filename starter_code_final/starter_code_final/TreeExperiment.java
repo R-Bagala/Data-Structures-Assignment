@@ -1,4 +1,5 @@
 import java.util.List;
+import java.time.LocalDateTime;
 
 public class TreeExperiment {
     public static void main(String[] args) {
@@ -28,12 +29,18 @@ public class TreeExperiment {
         System.out.println("Height: " + tree.height()); // TODO will be meaningful after Task 2a
         System.out.println(tree.sideways());
 
-        // TODO Task 2b/2c:
-        // choose the searches requested in the assignment, record nodesVisited(),
-        // and organise the output so that the three trees are easy to compare.
-        FestivalEvent target = EventData.chronological().get(0);
-        EventTree.SearchResult result = tree.find(target.getStartTime(), target.getTitle());
-        System.out.println("Example search for " + target.getTitle() +
-                ": nodes visited = " + result.nodesVisited());
+
+        FestivalEvent target = EventData.chronological().getLast();
+        FestivalEvent target2 = EventData.chronological().get(0);
+        FestivalEvent target3 = EventData.chronological().get(7);
+        LocalDateTime notScheduled = EventData.chronological().getLast().getStartTime().plusMinutes(15);
+
+        EventTree.SearchResult result = tree.find(target3.getStartTime(), target3.getTitle());
+        EventTree.SearchResult nonScheduledResult = tree.find(notScheduled, "Not Scheduled");
+        System.out.println("Example search for " + target3.getTitle() +": nodes visited = " + result.nodesVisited());
+
+        //System.out.println("Test search for Not Scheduled" + ": nodes visited = " + nonScheduledResult.nodesVisited());
+        //print statement used for non-existent child
+
     }
 }
