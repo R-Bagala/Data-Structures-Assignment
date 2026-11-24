@@ -1,7 +1,9 @@
 import java.time.LocalDateTime;
 
+// abstract class which will act as the parent of the other events
 public abstract class abstractEvent implements FestivalEvent
 {
+    //initializing variables which will be used by both classes
     private final String id;
     private final String title;
     private final LocalDateTime startTime;
@@ -21,6 +23,7 @@ public abstract class abstractEvent implements FestivalEvent
         this.venue = venue;
     }
 
+    //methods will now come from abstract event instead of the subclasses
     @Override public String getId() { return id; }
     @Override public String getTitle() { return title; }
     @Override public LocalDateTime getStartTime() { return startTime; }

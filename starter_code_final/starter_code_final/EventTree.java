@@ -105,8 +105,21 @@ public class EventTree {
      * This starter project defines an empty tree as height 0 and a one-node tree as height 1.
      */
     public int height() {
-        // TODO Task 2a
-        return 0;
+        return height(root);
+    }
+
+    public int height(Node node) {
+        //base case where an empty tree has height 0
+        if (node==null)
+        {
+            return 0;
+        }
+        //recursively computes subtree heights
+        int leftHeight = height(node.left);
+        int rightHeight = height(node.right);
+
+        //max compares which subtree is the longest
+        return 1 + Math.max(leftHeight, rightHeight);
     }
 
     // You will probably want a private recursive helper for height().
