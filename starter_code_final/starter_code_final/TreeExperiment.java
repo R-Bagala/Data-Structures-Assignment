@@ -31,15 +31,15 @@ public class TreeExperiment {
 
 
         FestivalEvent target = EventData.chronological().getLast();
-        FestivalEvent target2 = EventData.chronological().get(0);
+        FestivalEvent target2 = EventData.chronological().get(0); //events in chronological list
         FestivalEvent target3 = EventData.chronological().get(7);
-        LocalDateTime notScheduled = EventData.chronological().getLast().getStartTime().plusMinutes(15);
+        LocalDateTime notScheduled = EventData.chronological().getLast().getStartTime().plusMinutes(15); //non-existent event
 
         EventTree.SearchResult result = tree.find(target3.getStartTime(), target3.getTitle());
         EventTree.SearchResult nonScheduledResult = tree.find(notScheduled, "Not Scheduled");
-        System.out.println("Example search for " + target3.getTitle() +": nodes visited = " + result.nodesVisited());
+        //System.out.println("Example search for " + target3.getTitle() +": nodes visited = " + result.nodesVisited());
 
-        //System.out.println("Test search for Not Scheduled" + ": nodes visited = " + nonScheduledResult.nodesVisited());
+        System.out.println("Test search for Not Scheduled" + ": nodes visited = " + nonScheduledResult.nodesVisited());
         //print statement used for non-existent child
 
     }
