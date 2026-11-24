@@ -92,12 +92,14 @@ public class EventTree {
      */
     public SearchResult find(LocalDateTime startTime, String title) {
         Node current = root;
+        int nodesVisited = 0; //new nodes visited counter
         while (current != null) {
+            nodesVisited++; //incremented everytime it visits a node
             int cmp = compare(startTime, title, current.event);
-            if (cmp == 0) return new SearchResult(current.event, 0);
+            if (cmp == 0) return new SearchResult(current.event, nodesVisited);
             current = cmp < 0 ? current.left : current.right;
         }
-        return new SearchResult(null, 0);
+        return new SearchResult(null, nodesVisited);
     }
 
     /**

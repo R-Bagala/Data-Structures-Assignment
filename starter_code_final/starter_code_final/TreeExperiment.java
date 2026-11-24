@@ -31,7 +31,7 @@ public class TreeExperiment {
         // TODO Task 2b/2c:
         // choose the searches requested in the assignment, record nodesVisited(),
         // and organise the output so that the three trees are easy to compare.
-        FestivalEvent target = EventData.chronological().getLast();
+        FestivalEvent target = EventData.chronological().get(0);
         EventTree.SearchResult result = tree.find(target.getStartTime(), target.getTitle());
         System.out.println("Example search for " + target.getTitle() +
                 ": nodes visited = " + result.nodesVisited());
