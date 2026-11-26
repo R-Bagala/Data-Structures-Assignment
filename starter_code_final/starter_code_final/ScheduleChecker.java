@@ -12,8 +12,9 @@ public class ScheduleChecker {
             if (!existing.getVenue().equals(candidate.getVenue())) continue;
             if (existing.getId().equals(candidate.getId())) continue;
 
-            if (!candidate.getStartTime().isBefore(existing.getStartTime())
-                    && candidate.getStartTime().isBefore(existing.getEndTime())) {
+            //checking if candidate starts during existing checking if existing start time is before the candidates end time
+            if (candidate.getStartTime().isBefore(existing.getEndTime())
+                    && existing.getStartTime().isBefore(candidate.getEndTime())) {
                 return true;
             }
         }
