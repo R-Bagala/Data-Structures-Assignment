@@ -1,6 +1,6 @@
 import java.util.List;
 
-public record SearchResult(List<String> route, List<String> visitedOrder) {
+public record SearchResult(List<String> route, List<String> visitedOrder, int maxFrontier) {
     public boolean found() {
         return !route.isEmpty();
     }
@@ -11,5 +11,6 @@ public record SearchResult(List<String> route, List<String> visitedOrder) {
 
     public int verticesVisited() {
         return visitedOrder.size();
+
     }
 }

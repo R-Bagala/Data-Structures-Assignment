@@ -5,7 +5,7 @@ public class GraphExperiment {
         investigate("Graph B", GraphData.graphB(), "Entrance", "Workshop", true);
 
         // Replace this with your student ID number specified in the assessment instructions.
-        long seed = 12345L;
+        long seed = 3428295;
         SiteGraph generated = GraphData.generatedGraph(seed);
         investigate("Generated graph (seed " + seed + ")", generated, "L0", "L17", true);
     }
@@ -26,10 +26,11 @@ public class GraphExperiment {
         }
 
         // TODO Task 4b: record the maximum frontier size for each search
+
     }
 
     private static void print(String algorithm, SearchResult result) {
         System.out.printf("%-4s route=%s, edges=%d, vertices visited=%d%n",
-                algorithm, result.route(), result.routeLengthInEdges(), result.verticesVisited());
+                algorithm, result.route(), result.routeLengthInEdges(), result.verticesVisited(), result.maxFrontier());
     }
 }
