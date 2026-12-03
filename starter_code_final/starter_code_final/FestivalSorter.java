@@ -1,4 +1,7 @@
 import java.util.List;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import java.time.LocalDateTime;
 
 public final class FestivalSorter {
     private FestivalSorter() { }
@@ -7,6 +10,9 @@ public final class FestivalSorter {
      * Task 5: sort in festival display order using recursive quicksort.
      * Do not replace this with List.sort(), Collections.sort(), streams.sorted(), etc.
      */
+
+    private static int comparisonCount = 0;
+
     public static void quickSort(List<FestivalEvent> events) {
         if (events == null) throw new IllegalArgumentException("events cannot be null");
         if (events.size() < 2) return;
@@ -15,7 +21,13 @@ public final class FestivalSorter {
 
     private static void quickSort(List<FestivalEvent> events, int low, int high) {
         // TODO Task 5: recursive quicksort implementation.
-        // The supplied partition() method below may be used as part of your solution.
+        if (low < high)
+        {
+            int p = partition(events, low, high);
+            quickSort(events, low, p - 1);
+            quickSort(events, p + 1, high);
+
+        }
     }
 
     private static int partition(List<FestivalEvent> events, int low, int high) {
@@ -43,13 +55,35 @@ public final class FestivalSorter {
      * 3. if still equal, title alphabetically, ignoring case
      */
     static int compareEvents(FestivalEvent a, FestivalEvent b) {
-        // TODO Task 5: implement the three-level comparison rule.
-        return 0;
+        comparisonCount++;
+        int c = a.getStartTime().compareTo(b.getStartTime());
+        if (c != 0) return c;
+
+        c = Integer.compare(b.getExpectedAudience(), a.getExpectedAudience()); // swapped, so larger audience first
+
+        if (c != 0) return c;
+
+        return a.getTitle().compareToIgnoreCase(b.getTitle());
     }
 
     private static void swap(List<FestivalEvent> events, int i, int j) {
         FestivalEvent tmp = events.get(i);
         events.set(i, events.get(j));
         events.set(j, tmp);
+    }
+
+    public static void resetComparisonCount()
+    {
+        comparisonCount = 0;
+    }
+
+    public static int getComparisonCount()
+    {
+        return comparisonCount;
+    }
+
+    private static void runExperiment(String label, List<FestivalEvent> events)
+    {
+        resetComparisonCount();
     }
 }
