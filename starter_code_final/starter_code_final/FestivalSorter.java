@@ -1,6 +1,6 @@
+import java.util.ArrayList;
 import java.util.List;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import java.util.Collections;
 import java.time.LocalDateTime;
 
 public final class FestivalSorter {
@@ -82,11 +82,39 @@ public final class FestivalSorter {
         return comparisonCount;
     }
 
-    private static void runExperiment(String dataset, List<FestivalEvent> events)
+    //used for showing the number of comparisons which happen for each dataset
+    private static void datasetTests(String dataset, List<FestivalEvent> events)
     {
         resetComparisonCount();
         quickSort(events);
 
         System.out.println(dataset + ": " + getComparisonCount() + " comparisons.");
+
+    }
+
+
+    public static void main (String[] args)
+    {
+        //will show the number of comparisons for the chronological dataset
+        datasetTests("Chronological", new ArrayList<>(EventData.chronological()));
+
+        //shows chronological but reverses the order
+        List<FestivalEvent> reversed = new ArrayList<>(EventData.chronological());
+        Collections.reverse(reversed);
+        datasetTests("Reverse Chronological", reversed);
+
+        //shows comparisons for ordering C
+        datasetTests("Ordering C", new ArrayList<>(EventData.orderingC()));
+
+        //dataset of 200 events which will also be shuffled
+        datasetTests("Dataset of 200 (sorted)", new ArrayList<>(EventData.generated(200)));
+
+
+        datasetTests("Dataset of 200 (shuffled)", new ArrayList<>(EventData.generatedShuffled(200)));
+
+        //dataset of 1000 events
+        datasetTests("Dataset of 1000 (sorted)", new ArrayList<>(EventData.generated(1000)));
+
+        datasetTests("Dataset of 1000 (shuffled)", new ArrayList<>(EventData.generatedShuffled(1000)));
     }
 }
