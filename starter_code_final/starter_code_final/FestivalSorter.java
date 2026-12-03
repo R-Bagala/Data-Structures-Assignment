@@ -4,7 +4,8 @@ import java.util.Collections;
 import java.time.LocalDateTime;
 
 public final class FestivalSorter {
-    private FestivalSorter() { }
+    private FestivalSorter() {
+    }
 
     /**
      * Task 5: sort in festival display order using recursive quicksort.
@@ -21,8 +22,7 @@ public final class FestivalSorter {
 
     private static void quickSort(List<FestivalEvent> events, int low, int high) {
         // TODO Task 5: recursive quicksort implementation.
-        if (low < high)
-        {
+        if (low < high) {
             int p = partition(events, low, high);
             quickSort(events, low, p - 1);
             quickSort(events, p + 1, high);
@@ -72,29 +72,25 @@ public final class FestivalSorter {
         events.set(j, tmp);
     }
 
-    public static void resetComparisonCount()
-    {
+    public static void resetComparisonCount() {
         comparisonCount = 0;
     }
 
-    public static int getComparisonCount()
-    {
+    public static int getComparisonCount() {
         return comparisonCount;
     }
 
     //used for showing the number of comparisons which happen for each dataset
-    private static void datasetTests(String dataset, List<FestivalEvent> events)
-    {
+    private static void datasetTests(String datasetName, List<FestivalEvent> events) {
         resetComparisonCount();
         quickSort(events);
 
-        System.out.println(dataset + ": " + getComparisonCount() + " comparisons.");
+        System.out.println(datasetName + ": " + getComparisonCount() + " comparisons.");
 
     }
 
 
-    public static void main (String[] args)
-    {
+    public static void main(String[] args) {
         //will show the number of comparisons for the chronological dataset
         datasetTests("Chronological", new ArrayList<>(EventData.chronological()));
 
@@ -116,5 +112,21 @@ public final class FestivalSorter {
         datasetTests("Dataset of 1000 (sorted)", new ArrayList<>(EventData.generated(1000)));
 
         datasetTests("Dataset of 1000 (shuffled)", new ArrayList<>(EventData.generatedShuffled(1000)));
-    }
-}
+
+        //for sorting events which are identical
+        for (int numberOfDiscos : new int[]{100, 200, 400, 800}) {
+            List<FestivalEvent> disco = new ArrayList<>();
+
+            //adds the same identical event k number of times to 4 different sets
+            for (int i = 0; i < numberOfDiscos; i++) {
+
+                //every thing is identical except the id
+                disco.add(new Performance("S" + i, "Silent Disco", LocalDateTime.of(2026, 7, 18, 22, 0), 45, 300, "Main Stage", "DJ"));
+            }
+            datasetTests("disco " + numberOfDiscos, disco);
+        }
+
+            }
+        }
+
+
