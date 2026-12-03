@@ -82,8 +82,11 @@ public final class FestivalSorter {
         return comparisonCount;
     }
 
-    private static void runExperiment(String label, List<FestivalEvent> events)
+    private static void runExperiment(String dataset, List<FestivalEvent> events)
     {
         resetComparisonCount();
+        quickSort(events);
+
+        System.out.println(dataset + ": " + getComparisonCount() + " comparisons.");
     }
 }
